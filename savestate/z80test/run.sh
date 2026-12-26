@@ -15,9 +15,9 @@ print('package prog_pkg is type rom_t is array(0 to %d) of integer; constant PRO
 T=../../rtl/cpu/T80
 F="--std=08 -fsynopsys -frelaxed --workdir=$W"
 ghdl -a $F $T/T80_Pack.vhd $T/T80_ALU.vhd $T/T80_MCode.vhd $T/T80_Reg.vhd $T/T80.vhd $T/T80pa.vhd $W/prog_pkg.vhd tb.vhd
-ghdl -e $F -o $W/tb tb
+ghdl -e $F tb
 for t in ${@:-3000 31337 77777 123457}; do
-	$W/tb -gTCAP=$t -gHALTCAP=${HALTCAP:-0} --max-stack-alloc=0 2>&1 | grep -E "capture|OK|MISMATCH" | sed 's/.*:(report note)://; s/.*(report failure)://' | tr '\n' ' '
+	ghdl -r $F tb -gTCAP=$t -gHALTCAP=${HALTCAP:-0} --max-stack-alloc=0 2>&1 | grep -E "capture|OK|MISMATCH" | sed 's/.*:(report note)://; s/.*(report failure)://' | tr '\n' ' '
 	echo
 done
 rm -rf $W
