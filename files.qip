@@ -15,4 +15,5 @@ set_global_assignment -name SDC_FILE NeoGeo.sdc
 set_global_assignment -name VERILOG_FILE rtl/ss/register_ss.v
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/ss/ss_ctrl.sv
 set_global_assignment -name SYSTEMVERILOG_FILE rtl/ss/savestate_ui.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/video/crt_pos.sv
 set_global_assignment -name SEARCH_PATH rtl/ss

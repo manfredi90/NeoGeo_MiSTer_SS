@@ -189,6 +189,8 @@ localparam CONF_STR = {
 	"P1OG,Width,320px,304px;",
 	"P1o01,Aspect ratio,Original,Full Screen,[ARC1],[ARC2];",
 	"P1OIK,Scandoubler Fx,None,HQ2x,CRT 25%,CRT 50%,CRT 75%;",
+	"P1O[71:68],CRT H Position,0,+1,+2,+3,+4,+5,+6,+7,-8,-7,-6,-5,-4,-3,-2,-1;",
+	"P1O[75:72],CRT V Position,0,+1,+2,+3,+4,+5,+6,+7,-8,-7,-6,-5,-4,-3,-2,-1;",
 	"P1-;",
 	"d5P1o2,Vertical Crop,Disabled,216p(5x);",
 	"d5P1o36,Crop Offset,0,2,4,8,10,12,-12,-10,-8,-6,-4,-2;",
@@ -2203,6 +2205,22 @@ video_cleaner video_cleaner
 	.VBlank_out(vblank)
 );
 
+// picture position on a 15 kHz CRT (not with the scandoubler)
+wire hs_p, vs_p;
+crt_pos #(16) crt_pos
+(
+	.clk(CLK_VIDEO),
+	.enable(~(scale || forced_scandoubler)),
+	.hpos(status[71:68]),
+	.vpos(status[75:72]),
+	.hs_in(hs),
+	.vs_in(vs),
+	.hbl(hblank),
+	.vbl(vblank),
+	.hs_out(hs_p),
+	.vs_out(vs_p)
+);
+
 video_mixer #(.LINE_LENGTH(320), .HALF_DEPTH(0), .GAMMA(1)) video_mixer
 (
 	.*,
@@ -2216,8 +2234,8 @@ video_mixer #(.LINE_LENGTH(320), .HALF_DEPTH(0), .GAMMA(1)) video_mixer
 	.B(b),
 
 	// Positive pulses.
-	.HSync(hs),
-	.VSync(vs),
+	.HSync(hs_p),
+	.VSync(vs_p),
 	.HBlank(hblank),
 	.VBlank(vblank)
 );
